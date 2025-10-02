@@ -1,103 +1,93 @@
-import Image from "next/image";
+import Link from "next/link";
 
-export default function Home() {
+export default function HomePage() {
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.js
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+    <main className="min-h-screen bg-white text-gray-900">
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+      {/* ヘッダー */}
+      <header className="sticky top-0 z-50 bg-blue-600 text-white px-6 py-4 flex justify-between items-center shadow-md">
+        <h1 className="text-2xl font-bold">Unitry</h1>
+        <nav className="space-x-4">
+          <Link href="/" className="bg-white text-blue-600 font-semibold px-4 py-2 rounded hover:bg-gray-100 transition">
+            Home
+          </Link>
+          <Link href="/events" className="bg-white text-blue-600 font-semibold px-4 py-2 rounded hover:bg-gray-100 transition">
+            活動報告
+          </Link>
+        </nav>
+      </header>
+
+      {/* ヒーロー */}
+      <section className="bg-blue-600 text-white py-24 px-6 text-center">
+        <h1 className="text-5xl font-bold mb-4">Unitry へようこそ</h1>
+        <p className="max-w-2xl mx-auto text-lg leading-relaxed">
+          千葉県我孫子市を拠点に、人と人との交流を大切にした活動を行う任意団体です。
+        </p>
+        <Link
+          href="/contact"
+          className="inline-block mt-8 bg-white text-blue-600 font-semibold px-6 py-3 rounded hover:bg-gray-100 transition"
+        >
+          Contact
+        </Link>
+      </section>
+
+      {/* 活動指針 */}
+      <section className="max-w-4xl mx-auto py-16 px-6">
+        <h2 className="text-3xl font-semibold text-center mb-8 text-blue-600">活動指針</h2>
+        <div className="space-y-6 text-gray-700 text-lg leading-relaxed">
+          <p>私たちは「人と人とのつながり」を中心に、地域社会に貢献する活動を行います。</p>
+          <p>文化や芸術の活動を通して、世代や地域を超えた交流の場を提供します。</p>
+          <p>地域の未来を考え、誰もが気軽に参加できるイベントを企画します。</p>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+      </section>
+
+{/* 主な活動 */}
+<section className="py-16 px-6">
+  <h2 className="text-3xl font-semibold text-center mb-12 text-blue-600">主な活動</h2>
+  <div className="max-w-5xl mx-auto grid md:grid-cols-3 gap-8">
+
+    {/* 映画制作 */}
+    <div className="flex flex-col items-center text-center p-6 bg-gradient-to-b from-white to-blue-50 rounded-xl hover:shadow-xl transition">
+      <div className="text-5xl mb-4 text-blue-600">🎬</div>
+      <h3 className="text-xl font-bold mb-2 text-gray-900">映画制作・上映</h3>
+      <p className="text-gray-700">
+        地域住民と共に映画制作や上映会を行い、文化交流の場を提供しています。
+      </p>
     </div>
+
+    {/* マルシェ企画 */}
+    <div className="flex flex-col items-center text-center p-6 bg-gradient-to-b from-white to-blue-50 rounded-xl hover:shadow-xl transition">
+      <div className="text-5xl mb-4 text-blue-600">🛒</div>
+      <h3 className="text-xl font-bold mb-2 text-gray-900">マルシェ企画</h3>
+      <p className="text-gray-700">
+        地元生産者や学生が参加するマルシェを開催し、人と人の出会いをつなげます。
+      </p>
+    </div>
+
+    {/* 交流イベント */}
+    <div className="flex flex-col items-center text-center p-6 bg-gradient-to-b from-white to-blue-50 rounded-xl hover:shadow-xl transition">
+      <div className="text-5xl mb-4 text-blue-600">🤝</div>
+      <h3 className="text-xl font-bold mb-2 text-gray-900">交流イベント</h3>
+      <p className="text-gray-700">
+        ワークショップや交流会を通じ、新しいコミュニティの形を創造しています。
+      </p>
+    </div>
+
+  </div>
+</section>
+
+      {/* 今後の展望 */}
+      <section className="max-w-3xl mx-auto py-16 px-6 text-center">
+        <h2 className="text-3xl font-semibold mb-4 text-blue-600">今後の展望</h2>
+        <p className="text-gray-700 leading-relaxed">
+          地域の人々が気軽に集まり、共に新しい価値を創り出す場をさらに広げていきます。
+        </p>
+      </section>
+
+      {/* フッター */}
+      <footer className="bg-black text-white text-center py-6 mt-12">
+        <p>&copy; 2025 Unitry | 千葉県我孫子市</p>
+      </footer>
+    </main>
   );
 }
